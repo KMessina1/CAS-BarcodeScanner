@@ -2,8 +2,8 @@
      File: BarcodeScanner.swift
    Author: Kevin Messina
   Created: 8/13/24
- Modified: 08/22/2026 07:25 PM EDT
-  Version: 1
+ Modified: 08/22/2026 08:00 PM EDT
+  Version: 4
    Source: CODEX: (GPT-5) 🤖AI Code a portion or all of this code.
 
 ©2026 Creative App Solutions, LLC. - All Rights Reserved.
@@ -18,7 +18,24 @@ import CodeScanner
 
 public struct BarcodeScanner {
     public init() {}
-    public enum scannerAlertType: Int { case none,scanNotFound,scanUnsupportedFormat,scanError }
+    
+    public enum scannerAlertType: Int, CaseIterable, Identifiable {
+        case none
+        case scanNotFound
+        case scanUnsupportedFormat
+        case scanError
+        
+        public var id: Int { self.rawValue }
+        
+        public var name: String {
+            switch self {
+                case .none: return "None"
+                case .scanNotFound: return "Barcode Not Found."
+                case .scanUnsupportedFormat: return "Unsupported Barcode Format."
+                case .scanError: return "Scan Error."
+            }
+        }
+    }
     
     public enum scannerStatusType: Int, CaseIterable, Identifiable {
         case none
@@ -38,30 +55,6 @@ public struct BarcodeScanner {
                 case .found: return "Barcode Found."
                 case .notFound: return "Barcode Not found."
                 case .unsupportedFormat: return "Unsupported Barcode Format."
-            }
-        }
-    }
-
-    public enum statusType: Int, CaseIterable, Identifiable {
-        case none
-        case cancelled
-        case found_Inventory
-        case notFound_Inventory
-        case found_Catalog
-        case notFound_Catalog
-        case unsupportedFormat
-
-        public var id: Int { self.rawValue }
-        
-        public var name: String {
-            switch self {
-                case .none: return "None"
-                case .cancelled: return "Cancelled"
-                case .found_Inventory: return "Found in Inventory."
-                case .notFound_Inventory: return "Not found in Inventory."
-                case .found_Catalog: return "Found in Catalog."
-                case .notFound_Catalog: return "Not found in Catalog."
-                case .unsupportedFormat: return "Barcode is not UPC/EAN."
             }
         }
     }
